@@ -68,6 +68,19 @@ describe("runRules on JSX (eslint-plugin-jsx-a11y)", () => {
   });
 });
 
+it("warns instead of silently passing a file it cannot parse", async () => {
+  const warnings: string[] = [];
+  const original = console.warn;
+  console.warn = (msg: string) => warnings.push(msg);
+  try {
+    const out = await runRules([file("Broken.tsx", "<img src='a.png' />\n<div")], { checks: [...ALL.checks] });
+    expect(out).toEqual([]);
+    expect(warnings.join()).toMatch(/could not parse Broken\.tsx/);
+  } finally {
+    console.warn = original;
+  }
+});
+
 describe("runRules on HTML (axe-core in jsdom)", () => {
   const html = [
     "<!doctype html><html lang=\"en\"><head><title>t</title></head><body>",

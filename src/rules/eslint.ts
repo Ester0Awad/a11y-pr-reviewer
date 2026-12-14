@@ -53,7 +53,12 @@ export async function runEslint(file: ChangedFile): Promise<Finding[]> {
   const lines = file.content.split("\n");
   const findings: Finding[] = [];
   for (const msg of result?.messages ?? []) {
-    if (!msg.ruleId) continue; // parse errors are not accessibility findings
+    if (msg.fatal) {
+      // A file we cannot parse would otherwise look "clean". Say so loudly instead.
+      console.warn(`a11y-pr-reviewer: could not parse ${file.path} (line ${msg.line}): ${msg.message}. It was not checked.`);
+      continue;
+    }
+    if (!msg.ruleId) continue;
     const lineText = lines[msg.line - 1] ?? "";
     const type = classify(msg.ruleId, elementAt(lineText, msg.column));
     if (!type) continue;

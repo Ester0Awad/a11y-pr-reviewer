@@ -24,6 +24,8 @@ export interface Finding {
   message: string;
   /** The source line the finding points at, trimmed. */
   snippet: string;
+  /** AI findings only: the model's one-sentence reason. */
+  reason?: string;
 }
 
 /** A file changed in the diff, with its full new content. */

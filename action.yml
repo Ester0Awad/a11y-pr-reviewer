@@ -1,0 +1,27 @@
+name: "Accessibility PR Reviewer"
+description: "Posts one grouped comment on a pull request about missing or meaningless image alt text, unlabeled buttons and unlabeled form fields in the changed frontend files."
+branding:
+  icon: "eye"
+  color: "blue"
+inputs:
+  github-token:
+    description: "Token used to read the PR diff and post the comment."
+    default: ${{ github.token }}
+  fail-on-findings:
+    description: "Fail the check when problems are found (default: false, comment only)."
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install reviewer
+      shell: bash
+      run: npm ci --prefix "$GITHUB_ACTION_PATH" --no-audit --no-fund
+    - name: Review pull request
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+      run: npx --prefix "$GITHUB_ACTION_PATH" tsx "$GITHUB_ACTION_PATH/src/action.ts"
