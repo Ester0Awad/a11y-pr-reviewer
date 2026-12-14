@@ -1,0 +1,28 @@
+{
+  "name": "a11y-pr-reviewer",
+  "version": "0.1.0",
+  "description": "Reviews the changed frontend files of a pull request for three accessibility problems: missing or meaningless image alt text, unlabeled buttons and unlabeled form inputs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check-diff": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.46.0",
+    "axe-core": "^4.11.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "jsdom": "^27.0.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0"
+  }
+}
